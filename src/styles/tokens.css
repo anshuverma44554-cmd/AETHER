@@ -1,0 +1,47 @@
+:root {
+  /* Luxury Studio Palette */
+  --bg-midnight: #080a0d;
+  --bg-obsidian: #0d1016;
+  --bg-elevated: #12161f;
+  --cobalt: #2457e6;
+  --cobalt-soft: rgba(36, 87, 230, 0.22);
+  --champagne: #d6bd91;
+  --champagne-soft: rgba(214, 189, 145, 0.28);
+  --ivory: #f2eee6;
+  --silver: #9299a6;
+  --acid-lime: #c7f36b;
+
+  /* Semantic Tokens */
+  --text-primary: #f2eee6;
+  --text-secondary: #9299a6;
+  --text-muted: rgba(146, 153, 166, 0.65);
+  --border-hairline: rgba(242, 238, 230, 0.1);
+  --border-champagne: rgba(214, 189, 145, 0.28);
+  --border-cobalt: rgba(36, 87, 230, 0.48);
+  --border-strong: rgba(242, 238, 230, 0.22);
+
+  /* Editorial + Modern Typography System */
+  --font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-logo: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Manrope', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 220ms;
+  --duration-base: 480ms;
+  --duration-slow: 1000ms;
+
+  /* Layout */
+  --container-max: 1380px;
+  --gutter: clamp(18px, 4.5vw, 64px);
+  --nav-height: 78px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 68px;
+    --gutter: 16px;
+  }
+}

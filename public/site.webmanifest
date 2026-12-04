@@ -1,0 +1,23 @@
+{
+  "name": "AETHER — An Interactive Digital Playground",
+  "short_name": "AETHER",
+  "description": "An interactive digital playground featuring 10 tactile optical, fluid, and spatial studies alongside a documented Animation Lab.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080A0D",
+  "theme_color": "#080A0D",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
