@@ -201,6 +201,7 @@
 .hero--waiting .hero__letter,
 .hero--waiting .hero__brand-rule-gold,
 .hero--waiting .hero__brand-rule-meta,
+.hero--waiting .hero__signature,
 .hero--waiting .hero-anim {
   animation-play-state: paused;
 }
@@ -417,6 +418,12 @@
   z-index: 3;
 }
 
+.hero__bottom-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .hero__scroll-strip {
   padding-top: 16px;
   border-top: 1px solid var(--border-hairline);
@@ -440,6 +447,18 @@
 .hero__scroll-btn:hover {
   color: var(--acid-lime);
   transform: translateY(2px);
+}
+
+.hero__signature {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(214, 189, 145, 0.9);
+  opacity: 0;
+  animation: fadeInSimple 1200ms var(--ease-luxury) 1850ms forwards;
 }
 
 /* Entrance Animation Utility */
@@ -507,7 +526,13 @@
     height: clamp(248px, 64vw, 330px);
   }
 
-  .hero__scroll-strip {
+  .hero__bottom-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero__scroll-strip {
     padding-top: 14px;
     font-size: 0.64rem;
     letter-spacing: 0.12em;
@@ -518,6 +543,11 @@
     display: inline-flex;
     align-items: center;
   }
+
+  .hero__signature {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -526,6 +556,7 @@
   .hero__letter,
   .hero__brand-rule-gold,
   .hero__brand-rule-meta,
+  .hero__signature,
   .hero-anim {
     opacity: 1;
     transform: none;

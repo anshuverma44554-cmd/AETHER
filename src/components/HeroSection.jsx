@@ -136,15 +136,21 @@ export default function HeroSection({ onExplore, onDiscover, entered = true }) {
           </div>
         </div>
 
-        <div className="hero__scroll-strip hero-anim" style={{ '--delay': '1680ms' }}>
-          <span>CURATED STUDIES 01 — 10</span>
-          <button
-            type="button"
-            className="hero__scroll-btn"
-            onClick={onExplore}
-          >
-            ENTER ARCHIVE ↓
-          </button>
+        <div className="hero__bottom-meta">
+          <div className="hero__scroll-strip hero-anim" style={{ '--delay': '1680ms' }}>
+            <span>CURATED STUDIES 01 — 10</span>
+            <button
+              type="button"
+              className="hero__scroll-btn"
+              onClick={onExplore}
+            >
+              ENTER ARCHIVE ↓
+            </button>
+          </div>
+
+          <p className="hero__signature">
+            ANSHU VERMA — INDEPENDENT CREATOR
+          </p>
         </div>
       </div>
     </section>

@@ -9,7 +9,7 @@ import './ExperiencesSection.css'
  * dynamic will-change promotion, cursor-following light reflection,
  * and zero per-frame React re-renders.
  */
-function ExperienceCard({ exp, index, isFiltered, onSelect }) {
+function ExperienceCard({ exp, index, useTileEnter, onSelect }) {
   const cardRef = useRef(null)
   const innerRef = useRef(null)
 
@@ -115,7 +115,7 @@ function ExperienceCard({ exp, index, isFiltered, onSelect }) {
     <article
       ref={cardRef}
       className={`exp-tile exp-tile--${exp.span} exp-tile--tone-${exp.tone} ${
-        isFiltered ? 'tile-enter' : 'reveal'
+        useTileEnter ? 'tile-enter' : 'reveal'
       }`}
       style={{ '--reveal-delay': `${(index % 3) * 70}ms` }}
     >
@@ -166,11 +166,13 @@ function ExperienceCard({ exp, index, isFiltered, onSelect }) {
 export default function ExperiencesSection({ onSelectExperience }) {
   const sectionRef = useRef(null)
   const [activeFilter, setActiveFilter] = useState('all')
+  const [hasFiltered, setHasFiltered] = useState(false)
   const { playSound, preloadLabSounds } = useSound()
 
   const handleFilterChange = (filterId) => {
     if (filterId === activeFilter) return
     playSound('transition', { fromGesture: true })
+    setHasFiltered(true)
     setActiveFilter(filterId)
   }
 
@@ -255,7 +257,7 @@ export default function ExperiencesSection({ onSelectExperience }) {
               key={exp.id}
               exp={exp}
               index={idx}
-              isFiltered={activeFilter !== 'all'}
+              useTileEnter={hasFiltered}
               onSelect={handleSelectCard}
             />
           ))}

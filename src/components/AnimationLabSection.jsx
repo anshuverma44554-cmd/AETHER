@@ -10,6 +10,7 @@ import './AnimationLabSection.css'
 
 export default function AnimationLabSection() {
   const [activeFilter, setActiveFilter] = useState('all')
+  const [hasFiltered, setHasFiltered] = useState(false)
   const [expandedId, setExpandedId] = useState(null)
   const [copyStatus, setCopyStatus] = useState({ id: null, ok: true })
   const [modalEntry, setModalEntry] = useState(null)
@@ -32,6 +33,7 @@ export default function AnimationLabSection() {
     if (filterId === activeFilter) return
     preloadLabSounds()
     playSound('transition', { fromGesture: true })
+    setHasFiltered(true)
     setActiveFilter(filterId)
   }
 
@@ -126,7 +128,7 @@ export default function AnimationLabSection() {
               <article
                 key={entry.id}
                 className={`lab-entry ${
-                  activeFilter === 'all' ? 'reveal' : 'tile-enter'
+                  hasFiltered ? 'tile-enter' : 'reveal'
                 } ${isExpanded ? 'is-expanded' : ''}`}
                 style={{ '--reveal-delay': `${(idx % 3) * 60}ms` }}
               >
